@@ -13,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
 <style>
-
 *{
 box-sizing:border-box;
 margin:0;
@@ -908,12 +907,10 @@ margin:auto;
 }
 
 }
-
 </style>
 </head>
 
 <body>
-
 
 <!-- LOGIN -->
 
@@ -927,18 +924,15 @@ class="loginLogo"
 src="https://i.ibb.co/wN2CKCH4/file-000000001d248211a559faa398a33e06.png"
 >
 
-<div id="loginStoreName" class="loginTitle">DEVIL STORE
-</div>
+<div id="loginStoreName" class="loginTitle">DEVIL STORE</div>
 
 <div class="loginSub">
 Premium Digital Products Store
 </div>
 
-
 <div id="loginForm">
 
 <div class="inputGroup">
-
 <label>Email</label>
 
 <input
@@ -947,12 +941,9 @@ class="input"
 type="email"
 placeholder="Enter email"
 >
-
 </div>
 
-
 <div class="inputGroup">
-
 <label>Password</label>
 
 <input
@@ -961,32 +952,22 @@ class="input"
 type="password"
 placeholder="Enter password"
 >
-
 </div>
-
 
 <button class="mainBtn" onclick="login()">
 LOGIN
 </button>
 
-
 <div class="switchText">
-
 Don't have an account?
-
-<span onclick="showRegister()">
-Create Account
-</span>
-
+<span onclick="showRegister()">Create Account</span>
 </div>
 
 </div>
-
 
 <div id="registerForm" class="hidden">
 
 <div class="inputGroup">
-
 <label>Name</label>
 
 <input
@@ -994,12 +975,9 @@ id="regName"
 class="input"
 placeholder="Your name"
 >
-
 </div>
 
-
 <div class="inputGroup">
-
 <label>Email</label>
 
 <input
@@ -1008,12 +986,9 @@ class="input"
 type="email"
 placeholder="Your email"
 >
-
 </div>
 
-
 <div class="inputGroup">
-
 <label>Password</label>
 
 <input
@@ -1022,36 +997,25 @@ class="input"
 type="password"
 placeholder="Minimum 6 characters"
 >
-
 </div>
-
 
 <button class="mainBtn" onclick="register()">
 CREATE ACCOUNT
 </button>
 
-
 <div class="switchText">
-
 Already have an account?
-
-<span onclick="showLogin()">
-Login
-</span>
-
+<span onclick="showLogin()">Login</span>
 </div>
 
 </div>
 
 </div>
-
 </div>
-
 
 <!-- APP -->
 
 <div id="app" class="hidden">
-
 
 <header class="header">
 
@@ -1074,9 +1038,7 @@ Premium Digital Store
 </div>
 
 </div>
-
 </div>
-
 
 <img
 id="headerProfile"
@@ -1087,7 +1049,6 @@ onclick="showPage('profile')"
 
 </header>
 
-
 <!-- HOME -->
 
 <main id="homePage" class="page">
@@ -1096,9 +1057,7 @@ onclick="showPage('profile')"
 
 <div class="searchBox">
 
-<div class="searchIcon">
-⌕
-</div>
+<div class="searchIcon">⌕</div>
 
 <input
 id="searchInput"
@@ -1107,9 +1066,7 @@ oninput="searchProducts(this.value)"
 >
 
 </div>
-
 </div>
-
 
 <section class="section">
 
@@ -1125,14 +1082,11 @@ Latest Products
 
 </div>
 
-
-<div id="products" class="products">
-</div>
+<div id="products" class="products"></div>
 
 </section>
 
 </main>
-
 
 <!-- ORDERS -->
 
@@ -1154,12 +1108,9 @@ Payment History
 
 </section>
 
-
-<div id="ordersList" class="ordersList">
-</div>
+<div id="ordersList" class="ordersList"></div>
 
 </main>
-
 
 <!-- PROFILE -->
 
@@ -1183,114 +1134,69 @@ User
 user@email.com
 </div>
 
-
 <div class="profileStats">
 
 <div class="stat">
-
-<b id="orderCount">
-0
-</b>
-
-<span>
-Total Orders
-</span>
-
+<b id="orderCount">0</b>
+<span>Total Orders</span>
 </div>
-
 
 <div class="stat">
-
-<b id="approvedCount">
-0
-</b>
-
-<span>
-Completed
-</span>
-
+<b id="approvedCount">0</b>
+<span>Completed</span>
 </div>
 
 </div>
-
 </div>
-
 
 <div class="profileMenu">
 
+<button
+class="profileAction"
+onclick="openPasswordModal()"
+>
 
-<button class="profileAction"
-onclick="openPasswordModal()">
-
-<div class="ico">
-🔐
-</div>
+<div class="ico">🔐</div>
 
 <div>
-
-<strong>
-Change Password
-</strong>
-
-<small>
-Update your account password
-</small>
-
+<strong>Change Password</strong>
+<small>Update your account password</small>
 </div>
 
 </button>
 
+<button
+class="profileAction"
+onclick="contactAdmin()"
+>
 
-<button class="profileAction"
-onclick="contactAdmin()">
-
-<div class="ico">
-✈️
-</div>
+<div class="ico">✈️</div>
 
 <div>
-
-<strong>
-Contact Admin
-</strong>
-
-<small>
-Get support on Telegram
-</small>
-
+<strong>Contact Admin</strong>
+<small>Get support on Telegram</small>
 </div>
 
 </button>
 
+<button
+class="profileAction"
+onclick="logout()"
+>
 
-<button class="profileAction"
-onclick="logout()">
-
-<div class="ico">
-↪
-</div>
+<div class="ico">↪</div>
 
 <div>
-
-<strong>
-Logout
-</strong>
-
-<small>
-Sign out from this account
-</small>
-
+<strong>Logout</strong>
+<small>Sign out from this account</small>
 </div>
 
 </button>
 
-
 </div>
-
 </div>
 
 </main>
-
 
 <!-- NAV -->
 
@@ -1302,14 +1208,10 @@ class="navBtn active"
 onclick="showPage('home')"
 >
 
-<div class="navIcon">
-⌂
-</div>
-
+<div class="navIcon">⌂</div>
 Home
 
 </button>
-
 
 <button
 id="navOrders"
@@ -1317,14 +1219,10 @@ class="navBtn"
 onclick="showPage('orders')"
 >
 
-<div class="navIcon">
-▣
-</div>
-
+<div class="navIcon">▣</div>
 Orders
 
 </button>
-
 
 <button
 id="navProfile"
@@ -1332,10 +1230,7 @@ class="navBtn"
 onclick="showPage('profile')"
 >
 
-<div class="navIcon">
-◉
-</div>
-
+<div class="navIcon">◉</div>
 Profile
 
 </button>
@@ -1343,7 +1238,6 @@ Profile
 </nav>
 
 </div>
-
 
 <!-- PRODUCT MODAL -->
 
@@ -1353,9 +1247,7 @@ Profile
 
 <div class="closeRow">
 
-<b>
-Product Details
-</b>
+<b>Product Details</b>
 
 <button
 class="closeBtn"
@@ -1366,37 +1258,24 @@ onclick="closeModal('productModal')"
 
 </div>
 
-
 <img
 id="detailImage"
 class="detailHero"
 >
 
+<div id="detailName" class="detailName"></div>
 
-<div id="detailName" class="detailName">
-</div>
+<div id="detailMeta" class="detailMeta"></div>
 
+<div id="detailPrice" class="detailPrice"></div>
 
-<div id="detailMeta" class="detailMeta">
-</div>
-
-
-<div id="detailPrice" class="detailPrice">
-</div>
-
-
-<div id="detailDescription" class="detailDesc">
-</div>
-
+<div id="detailDescription" class="detailDesc"></div>
 
 <div class="layoutTitle">
 Project Layout / Screenshots
 </div>
 
-
-<div id="layoutGrid" class="layoutGrid">
-</div>
-
+<div id="layoutGrid" class="layoutGrid"></div>
 
 <button
 class="paymentBtn"
@@ -1406,9 +1285,7 @@ onclick="openPayment()"
 </button>
 
 </div>
-
 </div>
-
 
 <!-- PAYMENT MODAL -->
 
@@ -1418,9 +1295,7 @@ onclick="openPayment()"
 
 <div class="closeRow">
 
-<b>
-Secure Payment
-</b>
+<b>Secure Payment</b>
 
 <button
 class="closeBtn"
@@ -1431,25 +1306,19 @@ onclick="closeModal('paymentModal')"
 
 </div>
 
-
 <div class="paymentProduct">
 
 <img id="paymentProductImage">
 
 <div>
 
-<h3 id="paymentProductName">
-</h3>
+<h3 id="paymentProductName"></h3>
 
-<p id="paymentAmount">
-</p>
+<p id="paymentAmount"></p>
 
 </div>
 
 </div>
-
-
-<!-- YOUR QR -->
 
 <div class="qrCard">
 
@@ -1460,7 +1329,6 @@ alt="Payment QR"
 >
 
 </div>
-
 
 <div class="upiText">
 
@@ -1475,7 +1343,6 @@ devanah7999@ybl
 </strong>
 
 </div>
-
 
 <div class="inputGroup">
 
@@ -1499,7 +1366,6 @@ this.value=this.value
 
 </div>
 
-
 <div class="inputGroup">
 
 <label>
@@ -1514,14 +1380,12 @@ accept="image/*"
 onchange="previewProof(event)"
 >
 
-
 <img
 id="proofPreview"
 class="proofPreview"
 >
 
 </div>
-
 
 <div id="progressBox" class="progressBox">
 
@@ -1530,11 +1394,9 @@ class="proofPreview"
 <div
 id="progressFill"
 class="progressFill"
->
-</div>
+></div>
 
 </div>
-
 
 <div
 id="progressText"
@@ -1545,7 +1407,6 @@ Preparing...
 
 </div>
 
-
 <button
 id="confirmBtn"
 class="mainBtn"
@@ -1553,7 +1414,6 @@ onclick="confirmPayment()"
 >
 CONFIRM PAYMENT
 </button>
-
 
 <div class="note">
 
@@ -1564,9 +1424,7 @@ until admin verifies payment.
 </div>
 
 </div>
-
 </div>
-
 
 <!-- PASSWORD MODAL -->
 
@@ -1576,9 +1434,7 @@ until admin verifies payment.
 
 <div class="closeRow">
 
-<b>
-Change Password
-</b>
+<b>Change Password</b>
 
 <button
 class="closeBtn"
@@ -1589,12 +1445,9 @@ onclick="closeModal('passwordModal')"
 
 </div>
 
-
 <div class="inputGroup">
 
-<label>
-New Password
-</label>
+<label>New Password</label>
 
 <input
 id="newPassword"
@@ -1605,7 +1458,6 @@ placeholder="Minimum 6 characters"
 
 </div>
 
-
 <button
 class="mainBtn"
 onclick="changePassword()"
@@ -1614,13 +1466,9 @@ UPDATE PASSWORD
 </button>
 
 </div>
-
 </div>
 
-
-<div id="toast" class="toast">
-</div>
-
+<div id="toast" class="toast"></div>
 
 <script>
 
@@ -1630,17 +1478,23 @@ FIREBASE
 
 const firebaseConfig={
 
-apiKey: "AIzaSyC8o7Gkl_12h653dx6iEux7kUb33GVHegE",
-  authDomain: "mr-hacker-d6d7f.firebaseapp.com",
-  databaseURL: "https://mr-hacker-d6d7f-default-rtdb.firebaseio.com",
-  projectId: "mr-hacker-d6d7f",
-  storageBucket: "mr-hacker-d6d7f.firebasestorage.app",
-  messagingSenderId: "414827898605",
-  appId: "1:414827898605:web:62fa1f5629f84fdd87cee4",
-  measurementId: "G-RHR1MSZLVY"
+apiKey:"AIzaSyC8o7Gkl_12h653dx6iEux7kUb33GVHegE",
+
+authDomain:"mr-hacker-d6d7f.firebaseapp.com",
+
+databaseURL:"https://mr-hacker-d6d7f-default-rtdb.firebaseio.com",
+
+projectId:"mr-hacker-d6d7f",
+
+storageBucket:"mr-hacker-d6d7f.firebasestorage.app",
+
+messagingSenderId:"414827898605",
+
+appId:"1:414827898605:web:62fa1f5629f84fdd87cee4",
+
+measurementId:"G-RHR1MSZLVY"
 
 };
-
 
 firebase.initializeApp(firebaseConfig);
 
@@ -1656,16 +1510,11 @@ DEFAULT
 const DEFAULT_LOGO=
 "https://i.ibb.co/wN2CKCH4/file-000000001d248211a559faa398a33e06.png";
 
-
-/* PERMANENT PAYMENT DETAILS */
-
 const PAYMENT_UPI=
 "devanah7999@ybl";
 
-
 const PAYMENT_QR=
 "https://i.ibb.co/C3ms1LPT/IMG-20260312-092237.jpg";
-
 
 const DEFAULT_NAME=
 "DEVIL STORE";
@@ -1680,6 +1529,94 @@ let allOrders=[];
 let selectedProduct=null;
 
 let storeSettings={};
+
+
+/* ==============================
+EXTERNAL BROWSER
+============================== */
+
+/*
+IMPORTANT:
+All external URLs from this website
+will be opened outside the WebView.
+
+For Web-to-APK builders supporting
+_system target, this opens the device
+browser/Chrome.
+*/
+
+function openExternal(url){
+
+if(!url){
+
+toast("Link not available");
+
+return;
+
+}
+
+url=String(url).trim();
+
+if(!url){
+
+toast("Link not available");
+
+return;
+
+}
+
+
+/*
+Try WebView external-browser target.
+*/
+
+try{
+
+const a=document.createElement("a");
+
+a.href=url;
+
+a.target="_system";
+
+a.rel="noopener noreferrer";
+
+a.style.display="none";
+
+document.body.appendChild(a);
+
+a.click();
+
+a.remove();
+
+}catch(error){
+
+console.log(
+"External browser error:",
+error
+);
+
+
+/*
+Fallback
+*/
+
+try{
+
+window.open(
+url,
+"_blank",
+"noopener,noreferrer"
+);
+
+}catch(e){
+
+window.location.href=url;
+
+}
+
+}
+
+}
 
 
 /* ==============================
@@ -1717,50 +1654,35 @@ snap=>{
 storeSettings=
 snap.val()||{};
 
-
 const name=
 storeSettings.name||
 DEFAULT_NAME;
-
 
 const logo=
 storeSettings.logo||
 DEFAULT_LOGO;
 
-
-/*
-QR is permanently set here.
-If admin has another qrImage,
-this code still keeps your fixed QR.
-*/
-
 document.title=name;
-
 
 document.getElementById(
 "headerName"
 ).textContent=name;
 
-
 document.getElementById(
 "loginStoreName"
 ).textContent=name;
-
 
 document.getElementById(
 "headerLogo"
 ).src=logo;
 
-
 document.getElementById(
 "loginLogo"
 ).src=logo;
 
-
 document.getElementById(
 "qrImage"
 ).src=PAYMENT_QR;
-
 
 document.getElementById(
 "upiId"
@@ -1779,18 +1701,15 @@ auth.onAuthStateChanged(user=>{
 
 currentUser=user;
 
-
 if(user){
 
 document.getElementById(
 "loginPage"
 ).classList.remove("active");
 
-
 document.getElementById(
 "app"
 ).classList.remove("hidden");
-
 
 loadStoreSettings();
 
@@ -1802,18 +1721,15 @@ loadOrders();
 
 showPage("home");
 
-
 }else{
 
 document.getElementById(
 "app"
 ).classList.add("hidden");
 
-
 document.getElementById(
 "loginPage"
 ).classList.add("active");
-
 
 loadStoreSettings();
 
@@ -1833,12 +1749,10 @@ document.getElementById(
 "email"
 ).value.trim();
 
-
 const password=
 document.getElementById(
 "password"
 ).value;
-
 
 if(!email||!password){
 
@@ -1849,7 +1763,6 @@ toast(
 return;
 
 }
-
 
 auth
 .signInWithEmailAndPassword(
@@ -1885,18 +1798,15 @@ document.getElementById(
 "regName"
 ).value.trim();
 
-
 const email=
 document.getElementById(
 "regEmail"
 ).value.trim();
 
-
 const password=
 document.getElementById(
 "regPassword"
 ).value;
-
 
 if(!name||!email||!password){
 
@@ -1908,7 +1818,6 @@ return;
 
 }
 
-
 if(password.length<6){
 
 toast(
@@ -1918,7 +1827,6 @@ toast(
 return;
 
 }
-
 
 auth
 .createUserWithEmailAndPassword(
@@ -1931,17 +1839,13 @@ return db.ref(
 "users/"+cred.user.uid
 ).set({
 
-uid:
-cred.user.uid,
+uid:cred.user.uid,
 
-name:
-name,
+name:name,
 
-email:
-email,
+email:email,
 
-photo:
-DEFAULT_LOGO,
+photo:DEFAULT_LOGO,
 
 createdAt:
 firebase.database.ServerValue.TIMESTAMP
@@ -1968,7 +1872,7 @@ err.message
 
 
 /* ==============================
-SWITCH LOGIN REGISTER
+SWITCH
 ============================== */
 
 function showRegister(){
@@ -1976,7 +1880,6 @@ function showRegister(){
 document.getElementById(
 "loginForm"
 ).classList.add("hidden");
-
 
 document.getElementById(
 "registerForm"
@@ -1990,7 +1893,6 @@ function showLogin(){
 document.getElementById(
 "registerForm"
 ).classList.add("hidden");
-
 
 document.getElementById(
 "loginForm"
@@ -2007,7 +1909,6 @@ function loadUser(){
 
 if(!currentUser)return;
 
-
 db.ref(
 "users/"+currentUser.uid
 ).on("value",snap=>{
@@ -2015,38 +1916,31 @@ db.ref(
 const data=
 snap.val()||{};
 
-
 const name=
 data.name||
 currentUser.displayName||
 "User";
-
 
 const email=
 data.email||
 currentUser.email||
 "";
 
-
 const photo=
 data.photo||
 DEFAULT_LOGO;
-
 
 document.getElementById(
 "profileName"
 ).textContent=name;
 
-
 document.getElementById(
 "profileEmail"
 ).textContent=email;
 
-
 document.getElementById(
 "profileAvatar"
 ).src=photo;
-
 
 document.getElementById(
 "headerProfile"
@@ -2069,21 +1963,16 @@ snap=>{
 
 allProducts=[];
 
-
 snap.forEach(child=>{
 
 const p=
 child.val()||{};
 
-
-p.id=
-child.key;
-
+p.id=child.key;
 
 allProducts.push(p);
 
 });
-
 
 renderProducts(
 allProducts
@@ -2101,12 +1990,10 @@ document.getElementById(
 "products"
 );
 
-
 document.getElementById(
 "productCount"
 ).textContent=
 list.length+" Products";
-
 
 if(!list.length){
 
@@ -2128,9 +2015,7 @@ return;
 
 }
 
-
 box.innerHTML="";
-
 
 list.forEach((p,index)=>{
 
@@ -2139,14 +2024,11 @@ document.createElement(
 "div"
 );
 
-
 card.className=
 "productCard";
 
-
 card.style.animationDelay=
 (index*.04)+"s";
-
 
 card.innerHTML=`
 
@@ -2157,7 +2039,6 @@ p.image||DEFAULT_LOGO
 )}"
 onerror="this.src='${DEFAULT_LOGO}'"
 >
-
 
 <div class="productInfo">
 
@@ -2170,7 +2051,6 @@ p.name||
 
 </div>
 
-
 <div class="productType">
 
 ${escapeHtml(
@@ -2180,7 +2060,6 @@ p.category||
 )}
 
 </div>
-
 
 <div class="productBottom">
 
@@ -2192,7 +2071,6 @@ String(p.price||0)
 
 </div>
 
-
 <button class="buyBtn">
 BUY
 </button>
@@ -2203,13 +2081,11 @@ BUY
 
 `;
 
-
 card.onclick=()=>{
 
 openProduct(p);
 
 };
-
 
 box.appendChild(card);
 
@@ -2227,7 +2103,6 @@ function searchProducts(value){
 const q=
 value.toLowerCase().trim();
 
-
 if(!q){
 
 renderProducts(
@@ -2237,7 +2112,6 @@ allProducts
 return;
 
 }
-
 
 const result=
 allProducts.filter(p=>
@@ -2266,7 +2140,6 @@ String(p.category||"")
 
 );
 
-
 renderProducts(result);
 
 }
@@ -2280,13 +2153,11 @@ function openProduct(p){
 
 selectedProduct=p;
 
-
 document.getElementById(
 "detailImage"
 ).src=
 p.image||
 DEFAULT_LOGO;
-
 
 document.getElementById(
 "detailName"
@@ -2294,12 +2165,10 @@ document.getElementById(
 p.name||
 "Product";
 
-
 document.getElementById(
 "detailPrice"
 ).textContent=
 "₹"+(p.price||0);
-
 
 document.getElementById(
 "detailDescription"
@@ -2307,15 +2176,12 @@ document.getElementById(
 p.description||
 "No description available.";
 
-
 const meta=
 document.getElementById(
 "detailMeta"
 );
 
-
 meta.innerHTML="";
-
 
 if(p.type){
 
@@ -2331,7 +2197,6 @@ ${escapeHtml(p.type)}
 
 }
 
-
 if(p.category){
 
 meta.innerHTML+=`
@@ -2346,19 +2211,15 @@ ${escapeHtml(p.category)}
 
 }
 
-
 const grid=
 document.getElementById(
 "layoutGrid"
 );
 
-
 grid.innerHTML="";
-
 
 let imgs=
 p.layoutImages;
-
 
 if(imgs){
 
@@ -2369,41 +2230,31 @@ Object.values(imgs);
 
 }
 
-
 imgs.forEach(url=>{
 
 if(!url)return;
-
 
 const img=
 document.createElement(
 "img"
 );
 
-
 img.className=
 "layoutImg";
 
-
 img.src=url;
-
 
 img.onclick=()=>{
 
-window.open(
-url,
-"_blank"
-);
+openExternal(url);
 
 };
-
 
 grid.appendChild(img);
 
 });
 
 }
-
 
 if(!grid.children.length){
 
@@ -2424,7 +2275,6 @@ No layout images added
 `;
 
 }
-
 
 document.getElementById(
 "productModal"
@@ -2449,13 +2299,11 @@ return;
 
 }
 
-
 document.getElementById(
 "paymentProductImage"
 ).src=
 selectedProduct.image||
 DEFAULT_LOGO;
-
 
 document.getElementById(
 "paymentProductName"
@@ -2463,50 +2311,38 @@ document.getElementById(
 selectedProduct.name||
 "Product";
 
-
 document.getElementById(
 "paymentAmount"
 ).textContent=
 "Amount: ₹"+
 (selectedProduct.price||0);
 
-
-/*
-Permanent QR + UPI
-*/
-
 document.getElementById(
 "qrImage"
 ).src=
 PAYMENT_QR;
-
 
 document.getElementById(
 "upiId"
 ).textContent=
 PAYMENT_UPI;
 
-
 document.getElementById(
 "utrInput"
 ).value="";
 
-
 document.getElementById(
 "proofInput"
 ).value="";
-
 
 document.getElementById(
 "proofPreview"
 ).style.display=
 "none";
 
-
 closeModal(
 "productModal"
 );
-
 
 document.getElementById(
 "paymentModal"
@@ -2524,9 +2360,7 @@ function previewProof(event){
 const file=
 event.target.files[0];
 
-
 if(!file)return;
-
 
 if(!file.type.startsWith("image/")){
 
@@ -2539,7 +2373,6 @@ event.target.value="";
 return;
 
 }
-
 
 if(
 file.size >
@@ -2556,10 +2389,8 @@ return;
 
 }
 
-
 const reader=
 new FileReader();
-
 
 reader.onload=e=>{
 
@@ -2568,16 +2399,13 @@ document.getElementById(
 "proofPreview"
 );
 
-
 img.src=
 e.target.result;
-
 
 img.style.display=
 "block";
 
 };
-
 
 reader.readAsDataURL(file);
 
@@ -2596,25 +2424,20 @@ return new Promise(
 const reader=
 new FileReader();
 
-
 reader.onload=e=>{
 
 const img=
 new Image();
 
-
 img.onload=()=>{
 
 const max=900;
 
-
 let width=
 img.width;
 
-
 let height=
 img.height;
-
 
 if(width>max){
 
@@ -2626,23 +2449,19 @@ width=max;
 
 }
 
-
 const canvas=
 document.createElement(
 "canvas"
 );
 
-
 canvas.width=width;
 
 canvas.height=height;
-
 
 const ctx=
 canvas.getContext(
 "2d"
 );
-
 
 ctx.drawImage(
 img,
@@ -2651,7 +2470,6 @@ img,
 width,
 height
 );
-
 
 resolve(
 canvas.toDataURL(
@@ -2662,20 +2480,16 @@ canvas.toDataURL(
 
 };
 
-
 img.onerror=
 reject;
-
 
 img.src=
 e.target.result;
 
 };
 
-
 reader.onerror=
 reject;
-
 
 reader.readAsDataURL(
 file
@@ -2702,7 +2516,6 @@ return;
 
 }
 
-
 if(!selectedProduct){
 
 toast(
@@ -2713,18 +2526,15 @@ return;
 
 }
 
-
 const utr=
 document.getElementById(
 "utrInput"
 ).value.trim();
 
-
 const file=
 document.getElementById(
 "proofInput"
 ).files[0];
-
 
 if(!/^\d{12}$/.test(utr)){
 
@@ -2736,7 +2546,6 @@ return;
 
 }
 
-
 if(!file){
 
 toast(
@@ -2746,7 +2555,6 @@ toast(
 return;
 
 }
-
 
 if(
 file.size >
@@ -2761,153 +2569,108 @@ return;
 
 }
 
-
 const btn=
 document.getElementById(
 "confirmBtn"
 );
-
 
 const progressBox=
 document.getElementById(
 "progressBox"
 );
 
-
 const progressFill=
 document.getElementById(
 "progressFill"
 );
-
 
 const progressText=
 document.getElementById(
 "progressText"
 );
 
-
 btn.disabled=true;
 
 btn.textContent=
 "PROCESSING...";
 
-
 progressBox.style.display=
 "block";
-
 
 progressFill.style.width=
 "20%";
 
-
 progressText.textContent=
 "Compressing screenshot...";
-
 
 try{
 
 const proofData=
 await compressImage(file);
 
-
 progressFill.style.width=
 "55%";
 
-
 progressText.textContent=
 "Saving order...";
-
 
 const userSnap=
 await db.ref(
 "users/"+currentUser.uid
 ).once("value");
 
-
 const userData=
 userSnap.val()||{};
-
 
 const orderId=
 "ORD_"+Date.now();
 
-
 const order={
 
-orderId:
+orderId:orderId,
 
-orderId,
-
-uid:
-
-currentUser.uid,
+uid:currentUser.uid,
 
 userName:
-
 userData.name||
 "User",
 
 userEmail:
-
 currentUser.email||
 "",
 
 productId:
-
 selectedProduct.id,
 
 productName:
-
 selectedProduct.name||
 "",
 
 productImage:
-
 selectedProduct.image||
 DEFAULT_LOGO,
 
 amount:
-
 Number(
 selectedProduct.price||0
 ),
 
-utr:
+utr:utr,
 
-utr,
+paymentProof:proofData,
 
-paymentProof:
-
-proofData,
-
-status:
-
-"Pending",
-
-/*
-Save product download URL
-inside order also.
-*/
+status:"Pending",
 
 downloadUrl:
-
 selectedProduct.downloadUrl||
 "",
 
-adminNote:
-
-"",
+adminNote:"",
 
 createdAt:
-
 firebase.database.ServerValue.TIMESTAMP
 
 };
-
-
-/*
-USER ORDER
-*/
 
 await db.ref(
 "orders/"
@@ -2916,24 +2679,16 @@ await db.ref(
 orderId
 ).set(order);
 
-
-/*
-ADMIN ORDER COPY
-*/
-
 await db.ref(
 "adminOrders/"
 +orderId
 ).set(order);
 
-
 progressFill.style.width=
 "100%";
 
-
 progressText.textContent=
 "Order submitted";
-
 
 setTimeout(()=>{
 
@@ -2942,20 +2697,16 @@ btn.disabled=false;
 btn.textContent=
 "CONFIRM PAYMENT";
 
-
 progressBox.style.display=
 "none";
-
 
 closeModal(
 "paymentModal"
 );
 
-
 toast(
 "Payment submitted. Waiting for admin approval."
 );
-
 
 showPage(
 "orders"
@@ -2963,21 +2714,17 @@ showPage(
 
 },500);
 
-
 }catch(error){
 
 console.error(error);
-
 
 btn.disabled=false;
 
 btn.textContent=
 "CONFIRM PAYMENT";
 
-
 progressBox.style.display=
 "none";
-
 
 toast(
 error.message||
@@ -2997,31 +2744,25 @@ function loadOrders(){
 
 if(!currentUser)return;
 
-
 db.ref(
 "orders/"+currentUser.uid
 ).on("value",snap=>{
 
 allOrders=[];
 
-
 snap.forEach(child=>{
 
 const order=
 child.val()||{};
 
-
 order.id=
 child.key;
-
 
 allOrders.push(order);
 
 });
 
-
 allOrders.reverse();
-
 
 renderOrders();
 
@@ -3031,7 +2772,7 @@ renderOrders();
 
 
 /* ==============================
-STATUS CHECK
+STATUS
 ============================== */
 
 function isCompletedStatus(status){
@@ -3040,7 +2781,6 @@ const s=
 String(status||"")
 .trim()
 .toLowerCase();
-
 
 return(
 
@@ -3061,10 +2801,6 @@ GET DOWNLOAD URL
 
 async function getDownloadUrl(order){
 
-/*
-1. Order URL
-*/
-
 if(
 order.downloadUrl &&
 String(order.downloadUrl).trim()
@@ -3075,11 +2811,6 @@ order.downloadUrl
 ).trim();
 
 }
-
-
-/*
-2. Product URL
-*/
 
 if(order.productId){
 
@@ -3092,10 +2823,8 @@ order.productId+
 "/downloadUrl"
 ).once("value");
 
-
 const url=
 snap.val();
-
 
 if(
 url &&
@@ -3104,11 +2833,6 @@ String(url).trim()
 
 const cleanUrl=
 String(url).trim();
-
-
-/*
-Copy URL to user order
-*/
 
 try{
 
@@ -3131,7 +2855,6 @@ copyError
 
 }
 
-
 return cleanUrl;
 
 }
@@ -3146,7 +2869,6 @@ error
 }
 
 }
-
 
 return "";
 
@@ -3164,12 +2886,10 @@ document.getElementById(
 "ordersList"
 );
 
-
 document.getElementById(
 "orderCount"
 ).textContent=
 allOrders.length;
-
 
 const completed=
 allOrders.filter(
@@ -3178,12 +2898,10 @@ o.status
 )
 ).length;
 
-
 document.getElementById(
 "approvedCount"
 ).textContent=
 completed;
-
 
 if(!allOrders.length){
 
@@ -3205,9 +2923,7 @@ return;
 
 }
 
-
 box.innerHTML="";
-
 
 allOrders.forEach(order=>{
 
@@ -3217,14 +2933,11 @@ order.status||
 "Pending"
 ).trim();
 
-
 const statusLower=
 status.toLowerCase();
 
-
 let cls=
 "pending";
-
 
 if(
 isCompletedStatus(status)
@@ -3234,7 +2947,6 @@ cls=
 "approved";
 
 }
-
 
 if(
 statusLower===
@@ -3246,9 +2958,7 @@ cls=
 
 }
 
-
 let date="";
-
 
 if(order.createdAt){
 
@@ -3259,16 +2969,13 @@ order.createdAt
 
 }
 
-
 const card=
 document.createElement(
 "div"
 );
 
-
 card.className=
 "orderCard";
-
 
 card.innerHTML=`
 
@@ -3283,7 +2990,6 @@ DEFAULT_LOGO
 onerror="this.src='${DEFAULT_LOGO}'"
 >
 
-
 <div class="orderInfo">
 
 <div class="orderName">
@@ -3295,7 +3001,6 @@ order.productName||
 
 </div>
 
-
 <div class="orderId">
 
 ${escapeHtml(
@@ -3305,7 +3010,6 @@ order.id||
 )}
 
 </div>
-
 
 <div class="orderId">
 
@@ -3319,7 +3023,6 @@ order.utr||
 
 </div>
 
-
 <div class="status ${cls}">
 
 ${escapeHtml(
@@ -3329,7 +3032,6 @@ status
 </div>
 
 </div>
-
 
 <div class="orderBottom">
 
@@ -3341,7 +3043,6 @@ String(order.amount||0)
 
 </div>
 
-
 <div class="orderDate">
 
 ${escapeHtml(date)}
@@ -3352,15 +3053,10 @@ ${escapeHtml(date)}
 
 `;
 
-
 box.appendChild(card);
 
 
-/*
-=================================
-COMPLETED ORDER
-=================================
-*/
+/* COMPLETED */
 
 if(
 isCompletedStatus(status)
@@ -3371,25 +3067,20 @@ document.createElement(
 "div"
 );
 
-
 loading.className=
 "note";
 
-
 loading.textContent=
 "⏳ Preparing download...";
-
 
 card.appendChild(
 loading
 );
 
-
 getDownloadUrl(order)
 .then(url=>{
 
 loading.remove();
-
 
 if(url){
 
@@ -3398,29 +3089,19 @@ document.createElement(
 "button"
 );
 
-
 btn.className=
 "downloadBtn";
-
 
 btn.innerHTML=
 "⬇ DOWNLOAD / OPEN PRODUCT";
 
-
 btn.onclick=()=>{
 
-window.open(
-url,
-"_blank",
-"noopener,noreferrer"
-);
+openExternal(url);
 
 };
 
-
-card.appendChild(
-btn
-);
+card.appendChild(btn);
 
 }else{
 
@@ -3429,18 +3110,13 @@ document.createElement(
 "div"
 );
 
-
 note.className=
 "note";
-
 
 note.innerHTML=
 "⚠️ Order complete hai, lekin download URL admin ne add nahi kiya.";
 
-
-card.appendChild(
-note
-);
+card.appendChild(note);
 
 }
 
@@ -3452,7 +3128,6 @@ console.log(
 error
 );
 
-
 loading.textContent=
 "⚠️ Download link unavailable.";
 
@@ -3461,11 +3136,7 @@ loading.textContent=
 }
 
 
-/*
-=================================
-PENDING
-=================================
-*/
+/* PENDING */
 
 else if(
 statusLower===
@@ -3477,27 +3148,18 @@ document.createElement(
 "div"
 );
 
-
 note.className=
 "note";
-
 
 note.textContent=
 "⏳ Payment is under admin review.";
 
-
-card.appendChild(
-note
-);
+card.appendChild(note);
 
 }
 
 
-/*
-=================================
-REJECTED
-=================================
-*/
+/* REJECTED */
 
 else if(
 statusLower===
@@ -3509,10 +3171,8 @@ document.createElement(
 "div"
 );
 
-
 note.className=
 "note";
-
 
 note.textContent=
 "❌ "+
@@ -3521,19 +3181,12 @@ order.adminNote||
 "Payment was rejected."
 );
 
-
-card.appendChild(
-note
-);
+card.appendChild(note);
 
 }
 
 
-/*
-=================================
-OTHER
-=================================
-*/
+/* OTHER */
 
 else{
 
@@ -3542,18 +3195,13 @@ document.createElement(
 "div"
 );
 
-
 note.className=
 "note";
-
 
 note.textContent=
 "Status: "+status;
 
-
-card.appendChild(
-note
-);
+card.appendChild(note);
 
 }
 
@@ -3578,7 +3226,6 @@ el.classList.remove(
 
 });
 
-
 document.querySelectorAll(
 ".navBtn"
 ).forEach(el=>{
@@ -3589,7 +3236,6 @@ el.classList.remove(
 
 });
 
-
 if(page==="home"){
 
 document.getElementById(
@@ -3597,7 +3243,6 @@ document.getElementById(
 ).classList.add(
 "active"
 );
-
 
 document.getElementById(
 "navHome"
@@ -3607,7 +3252,6 @@ document.getElementById(
 
 }
 
-
 if(page==="orders"){
 
 document.getElementById(
@@ -3616,13 +3260,11 @@ document.getElementById(
 "active"
 );
 
-
 document.getElementById(
 "navOrders"
 ).classList.add(
 "active"
 );
-
 
 if(currentUser){
 
@@ -3632,7 +3274,6 @@ renderOrders();
 
 }
 
-
 if(page==="profile"){
 
 document.getElementById(
@@ -3640,7 +3281,6 @@ document.getElementById(
 ).classList.add(
 "active"
 );
-
 
 document.getElementById(
 "navProfile"
@@ -3678,7 +3318,6 @@ document.getElementById(
 "newPassword"
 ).value="";
 
-
 document.getElementById(
 "passwordModal"
 ).classList.add(
@@ -3695,7 +3334,6 @@ document.getElementById(
 "newPassword"
 ).value;
 
-
 if(password.length<6){
 
 toast(
@@ -3706,7 +3344,6 @@ return;
 
 }
 
-
 try{
 
 await currentUser
@@ -3714,16 +3351,13 @@ await currentUser
 password
 );
 
-
 closeModal(
 "passwordModal"
 );
 
-
 toast(
 "Password updated"
 );
-
 
 }catch(error){
 
@@ -3746,9 +3380,8 @@ if(
 storeSettings.telegram
 ){
 
-window.open(
-storeSettings.telegram,
-"_blank"
+openExternal(
+storeSettings.telegram
 );
 
 }else{
@@ -3794,26 +3427,11 @@ ESCAPE HTML
 function escapeHtml(value){
 
 return String(value??"")
-.replace(
-/&/g,
-"&amp;"
-)
-.replace(
-/</g,
-"&lt;"
-)
-.replace(
-/>/g,
-"&gt;"
-)
-.replace(
-/"/g,
-"&quot;"
-)
-.replace(
-/'/g,
-"&#039;"
-);
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 
 }
 
