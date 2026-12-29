@@ -268,6 +268,10 @@ textarea{width:100%;min-height:96px;margin-top:10px;padding:12px;border-radius:1
 .atabs{position:relative;display:flex;margin:14px 0;background:#ffffff10;border-radius:14px;padding:4px}.atabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:linear-gradient(#d946ef,#7c3aed);transition:translate .35s cubic-bezier(.3,1.5,.5,1)}.atabs.r i{translate:100% 0}.atabs button{flex:1;position:relative;padding:10px;font-weight:700;color:#fff}
 .fi{display:flex;align-items:center;gap:8px;margin-top:11px;padding:0 12px;border-radius:14px;border:1px solid #ffffff26;background:#0b0724;transition:.3s;animation:up .45s both}.fi:focus-within{border-color:#22d3ee;box-shadow:0 0 18px #22d3ee88;translate:0 -2px}.fi input{flex:1;border:0!important;background:none!important;margin:0;padding:13px 0;box-shadow:none!important}
 .ago{width:100%;margin-top:16px;padding:14px;animation:up .45s both}.alink{margin-top:14px;color:#c4b5fd;font-weight:700}
+/* bottom bar aur sheet fix */
+nav.glass{background:#0d1335;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:15;bottom:calc(10px + env(safe-area-inset-bottom))}
+#app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#sheet{max-height:92vh;max-height:92dvh}.sf{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -323,7 +327,7 @@ const sec=(t,r='')=>`<div class="sec"><span>${t}</span>${r}</div>`;
 const tile=(i,c,d=0)=>`<div class="tile" style="background:linear-gradient(${c});animation-delay:${d}s">${ic(I[i])}</div>`;
 const orbit=i=>`<div class="orbit"><i></i><div>${ic(I[i])}</div></div>`;
 const blank=(i,t,d,btn='')=>`<div class="cen">${orbit(i)}<h2>${t}</h2><p class="m">${d}</p><br>${btn}</div>`;
-const card=(p,i)=>{const m=MRP[p[0]];return `<div class="pc glass" style="animation-delay:${i*.08}s"><div class="thumb" style="background:linear-gradient(135deg,${grad(p[0])})"><span>${p[4]}</span>${p[5]?`<i class="badge">${p[5]}</i>`:''}</div><span class="stock">● In stock</span><div style="padding:8px 4px 2px;flex:1"><small>${CI[p[2]]} ${p[2]}</small><b style="display:block">${p[1]}</b></div><div class="row sp" style="padding:4px"><div><b class="price">${rs(p[3])}</b>${m?`<span class="off">-${Math.round((1-p[3]/m)*100)}%</span><span class="old">${rs(m)}</span>`:''}</div><button class="pill go" data-a="product" data-v="${p[0]}">${ic(I.arrow)}</button></div></div>`};
+const card=(p,i)=>{const m=MRP[p[0]];return `<div class="pc glass" style="animation-delay:${i*.08}s"><div class="thumb" style="background:linear-gradient(135deg,${grad(p[0])})"><span>${p[4]}</span>${p[5]?`<i class="badge">${p[5]}</i>`:''}</div><span class="stock">${stateOf(p[0])?stateOf(p[0])[0]:'● In stock'}</span><div style="padding:8px 4px 2px;flex:1"><small>${CI[p[2]]} ${p[2]}</small><b style="display:block">${p[1]}</b></div><div class="row sp" style="padding:4px"><div><b class="price">${rs(p[3])}</b>${m?`<span class="off">-${Math.round((1-p[3]/m)*100)}%</span><span class="old">${rs(m)}</span>`:''}</div><button class="pill go" data-a="product" data-v="${p[0]}">${ic(I.arrow)}</button></div></div>`};
 const found=()=>{let r=P.filter(p=>(cat=='All'||p[2]==cat)&&p[1].toLowerCase().includes(q.toLowerCase()));if(sort=='1'||sort=='-1')r.sort((a,b)=>(a[3]-b[3])*sort);if(sort=='new')r.sort((a,b)=>b[0]-a[0]);if(sort=='pop')r.sort((a,b)=>(b[5]=='HOT'||b[5]=='TOP')-(a[5]=='HOT'||a[5]=='TOP'));return r};
 const list=()=>{const r=found();return `<p class="m" style="margin-bottom:8px"><b style="color:#fff">${r.length}</b> results</p>`+(r.length?`<div class="grid ${view=='list'?'one':''}">${r.map(card).join('')}</div>`:blank('search','Nothing found','Try another search or category.'))};
 const sorts=()=>`<div class="seg glass">${[['0','Featured'],['new','Latest'],['pop','Popular'],['-1','High price'],['1','Low price']].map(o=>`<button class="${sort==o[0]?'on':''}" data-a="sort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
@@ -370,6 +374,8 @@ const grab='<div class="grab"></div>';
 const ck=(t,i)=>`<div class="ck" style="animation-delay:${i*.08}s">${ic(I.tick)}<span>${t}</span></div>`;
 const steps=n=>`<div class="three">${['Pick product','Fill details','Pay from wallet'].map((t,i)=>`<div class="${i<n?'done':i==n?'now':''}" style="animation-delay:${i*.1}s"><div class="no">${i<n?'✓':i+1}</div>${t}</div>`).join('')}</div>`;
 const XT={},isFile=id=>XT[id]?.mode=='file';
+const STATES={maintenance:['🛠️ Maintenance','Is product par kaam chal raha hai.'],update:['🚀 Updating','Naya update aa raha hai.'],offline:['📴 Offline','Ye product abhi offline hai.'],outofstock:['📦 Out of stock','Abhi stock khatam hai.']};
+const stateOf=id=>STATES[XT[id]?.status];
 const proofBox=id=>{const x=XT[id]||{},n=(x.proofs||[]).length,v=x.video,u=/^https:\/\//.test(x.videoUrl||'')?x.videoUrl:'';if(!n&&!v&&!u)return'';
  return `<div class="sec2 proof"><h4>✅ Proof · photo & video</h4>${n?`<div class="shots" id="shots">${'<i class="skel"></i>'.repeat(n)}</div>`:''}${v?`<div id="vid"><button class="alt" data-a="playv">▶ Play video proof</button></div>`:''}${u?(/\.(mp4|webm)(\?|$)/i.test(u)?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<a class="alt" href="${esc(u)}" target="_blank" rel="noopener">▶ Watch video proof</a>`):''}</div>`};
 function detail(id){const p=P.find(p=>p[0]==id),m=MRP[p[0]];if(D.id!=p[0])D=fresh(p[0]);
@@ -380,7 +386,8 @@ sheet(`<div class="sh">${grab}</div><div class="gal" style="background:linear-gr
 ${proofBox(p[0])}<div class="sec2"><h4>About this product</h4><div class="more">${p[7]}${isFile(p[0])?'':' Add your app details in the next step.'}</div><button data-a="readmore" style="color:#c4b5fd;font-weight:700">Read more ⌄</button></div>
 <div class="sec2"><h4>What you get</h4>${(isFile(p[0])?['Ready '+p[2]+' file','Download link in My orders','Support from the store']:['Your own app name and logo','Your website link added','Setup instructions','Support from the store']).map(ck).join('')}</div>
 <div class="sec2"><h4>${ic(I.truck)} Delivery</h4>${(isFile(p[0])?['Pay with your store wallet','Store confirms the order','Download appears in Orders']:['Pay with your store wallet','Send your app details','We build and check your app','The download appears in Orders']).map((t,i)=>ck(t,i)).join('')}</div>
-${isFile(p[0])?'':steps(1)}<div class="sf"><button class="alt" data-a="close">Cancel</button><button class="pill" data-a="${isFile(p[0])?'quick':'order'}">${ic(I.arrow)} ${isFile(p[0])?'Buy':'Order'} · ${rs(p[3])}</button></div>`)}
+${isFile(p[0])?'':steps(1)}<div class="sf"><button class="alt" data-a="close">Cancel</button><button class="pill" data-a="${isFile(p[0])?'quick':'order'}">${ic(I.arrow)} ${isFile(p[0])?'Buy':'Order'} · ${rs(p[3])}</button></div>`);
+const z=stateOf(p[0]);if(z){const b=$('#sheet .sf .pill');b.removeAttribute('data-a');b.textContent=z[0];b.style.opacity=.6;$('#sheet .sf').insertAdjacentHTML('beforebegin',`<div class="refund">${z[0]}: ${esc(XT[p[0]].statusMsg||z[1])}</div>`)}}
 const fhead=(i,t,d,req)=>`<div class="fh">${tile(i,'#c4b5fd,#7c3aed')}<div><b>${t}</b> ${req?'<span class="req">*</span>':''}<br><small>${d}</small></div></div>`;
 const drop=(id,v,t)=>`<label class="drop" id="${id}">${v?`<img src="${v}" alt="">`:tile('cam','#c4b5fd,#7c3aed')}<div><b>${v?'Change photo':t}</b><br><small>Square · JPG, PNG or WebP</small></div><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>`;
 function form(){const p=P.find(p=>p[0]==D.id);
@@ -444,7 +451,7 @@ const header=()=>{const t={dep:'Deposit history',tx:'Transactions',notes:'Notifi
 const mainHeader=()=>`<div class="row sp"><div class="row"><div class="logo" style="border-radius:50%">${ini()}${LG()}</div><div><b>${esc(CFG.name)}</b><br><small>${esc(CFG.tagline)}</small></div></div><div class="row"><button class="ico glass" data-a="go" data-v="notes">${ic(I.bell)}</button><button class="dp glass" data-a="go" data-v="account">${av()}</button></div></div>`;
 function render(){$('#hdr').innerHTML=header();$('#main').innerHTML=`<div class="page on">${V[page]()}</div>`;reveal();count()}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-function reveal(root=$('#main')){io.takeRecords();root.querySelectorAll('.box,.pc,.big,.deal,.feat div,.stats div,.item,.step,.menu button').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);e.addEventListener('transitionend',()=>e.style.transitionDelay='0ms',{once:true})})}
+function reveal(){} /* scroll animation band: isse neeche ke options chhup jaate the */
 function count(){$$('[data-count]').forEach(e=>{const n=+e.dataset.count,s=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-s)/800));e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)})}
 const NAV=[['home',ic(I.home),'Home'],['tools',ic(I.tools),'Tools'],['refer',ic(I.refer),'Refer'],['orders',ic(I.orders),'Orders'],['account',ic(I.account),'Account']];
 $('nav').insertAdjacentHTML('beforeend',NAV.map(n=>`<button data-a="go" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join(''));
@@ -474,7 +481,7 @@ name:()=>open(`<h2>Edit name</h2><input id="nm" maxlength="24" value="${esc(S.us
 setname:()=>{S.user=$('#nm').value.trim()||'Guest User';save();close();render()},
 saver:()=>{S.saver=!S.saver;document.body.classList.toggle('saver',S.saver);save();$('.sw').classList.toggle('on',S.saver);toast('Battery Saver '+(S.saver?'ON':'OFF'))},
 };
-document.addEventListener('click',e=>{if(e.target.id=='modal')return close();const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('i');s.className='ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600);const f=A[b.dataset.a];if(f)f(b.dataset.v)});
+document.addEventListener('click',e=>{if(e.target.id=='modal')return close();const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('i');s.className='ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600);if(['order','quick','buy'].includes(b.dataset.a)&&stateOf(D.id))return toast(stateOf(D.id)[0]);const f=A[b.dataset.a];if(f)f(b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#list').innerHTML=list();reveal($('#list'))}});
 setInterval(()=>{slide=(slide+1)%(BANNERS.length||Math.min(4,P.length)||1);const t=$('.track');if(t){t.style.transform=`translateX(-${slide*100}%)`;$$('.dots i').forEach((d,i)=>d.classList.toggle('on',i==slide))}},3200);
 setInterval(()=>$$('[data-t]').forEach(e=>e.textContent=status({t:+e.dataset.t})),1000);
@@ -553,7 +560,7 @@ function compute(){
 status=o=>o.st;settle=()=>{};
 const docs=q=>q.docs.map(d=>({id:d.id,...d.data()}));
 on(doc(db,'config','store'),d=>{Object.assign(CFG,d.data()||{});brand();amount=Math.min(CFG.max,Math.max(CFG.min,+amount||CFG.min));compute()},fail);
-on(col(db,'products'),q=>{const l=newest(docs(q));l.forEach(p=>XT[p.id]={mode:p.mode,proofs:p.proofs,video:p.video,videoUrl:p.videoUrl});P.splice(0,P.length,...l.map(p=>[p.id,esc(p.name),esc(p.cat),p.price,p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:esc(p.icon||'📦'),esc(p.badge||''),p.type,esc(p.desc||''),'',ms(p)]));
+on(col(db,'products'),q=>{const l=newest(docs(q));l.forEach(p=>XT[p.id]={status:p.status,statusMsg:p.statusMsg,mode:p.mode,proofs:p.proofs,video:p.video,videoUrl:p.videoUrl});P.splice(0,P.length,...l.map(p=>[p.id,esc(p.name),esc(p.cat),p.price,p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:esc(p.icon||'📦'),esc(p.badge||''),p.type,esc(p.desc||''),'',ms(p)]));
  Object.keys(MRP).forEach(k=>delete MRP[k]);l.forEach(p=>{if(p.mrp>p.price)MRP[p.id]=p.mrp});CATS.splice(0,CATS.length,'All',...new Set(P.map(p=>p[2])));CATS.forEach(c=>CI[c]??='📦');render()},e=>{console.error(e);toast('Products load nahi hue: '+e.code)});
 on(col(db,'banners'),q=>{BANNERS=newest(docs(q));render()},fail);
 on(col(db,'notifications'),q=>{news=docs(q);compute()},fail);
@@ -595,9 +602,11 @@ A.buy=async()=>{const p=P.find(p=>p[0]==D.id),t=total(),file=isFile(D.id),miss=f
  if(S.bal<t)return A.funds(t-S.bal);if(busy)return;busy=true;
  try{const o=doc(col(db,'orders')),b=writeBatch(db);
   const name=(await getDoc(doc(db,'products',D.id))).data().name;
-  b.set(o,{uid:me.uid,pid:D.id,product:name,price:t,type:p[6],app:D.app.trim(),web:D.web,font:D.font,pkg:D.pkg.trim(),img:await shrink(D.img),timg:D.same?'':await shrink(D.timg),extra:D.extra,status:'Pending',created:ts()});
-  b.update(doc(db,'users',me.uid),{bal:increment(-t),lastOrder:o.id});await b.commit();D={};
-  sheet(`<div class="sh">${grab}</div><div class="ok">${ic(I.tick)}</div><div class="cen"><h1 class="title">Order placed!</h1><p class="m">Track it in Orders.</p></div><div class="sf"><button class="alt" data-a="close">Close</button><button class="pill" data-a="orders">${ic(I.orders)} View orders</button></div>`)
+  b.set(o,{uid:me.uid,pid:D.id,product:name,price:t,type:p[6],app:D.app.trim(),web:D.web,font:D.font,pkg:D.pkg.trim(),img:await shrink(D.img),timg:D.same?'':await shrink(D.timg),extra:D.extra,...(CFG.autoConfirm?{status:'Completed',auto:true,link:''}:{status:'Pending'}),created:ts()});
+  b.update(doc(db,'users',me.uid),{bal:increment(-t),lastOrder:o.id});await b.commit();
+  if(CFG.autoConfirm){try{const l=(await getDoc(doc(db,'productFiles',D.id))).data()?.link||'';if(/^https:\/\//.test(l))await updateDoc(o,{link:l})}catch(x){console.warn(x)}}
+  D={};
+  sheet(`<div class="sh">${grab}</div><div class="ok">${ic(I.tick)}</div><div class="cen"><h1 class="title">Order placed!</h1><p class="m">${CFG.autoConfirm?'Confirm ho gaya ✅ Orders mein dekho.':'Track it in Orders.'}</p></div><div class="sf"><button class="alt" data-a="close">Close</button><button class="pill" data-a="orders">${ic(I.orders)} View orders</button></div>`)
  }catch(e){fail(e)}finally{busy=false}};
 A.claim=async()=>{if(!need())return;const c=$('#code').value.trim().toUpperCase();if(!/^[A-Z0-9]{4,20}$/.test(c))return toast('Invalid code');
  try{const g=await getDoc(doc(db,'codes',c));if(!g.exists()||g.data().usedBy)return toast('Invalid or used code');
